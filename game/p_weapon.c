@@ -819,6 +819,11 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	vec3_t	start;
 	vec3_t	offset;
 
+	if (!ent)
+	{
+		gi.dprintf("[p_weapon.c::Blaster_Fire] no player entity provided \n");
+		return;
+	}
 	if (is_quad)
 		damage *= 4;
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
@@ -832,6 +837,9 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	// MAIN HERE
 	fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
 
+	/*
+	* MODDED :: triple fire
+	*/
 	// MOVE RIGHT
 	start[0] += right[0] * 10;
 	start[1] += right[1] * 10;
@@ -843,6 +851,12 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 	start[1] -= right[1] * 20;
 	start[2] -= right[2] * 20;
 	fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
+
+	
+
+	// PLPMOD :: ???
+
+
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);

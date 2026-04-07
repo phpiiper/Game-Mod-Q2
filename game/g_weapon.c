@@ -316,8 +316,9 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 		return;
 	}
 
-	if (self->owner->client)
+	if (self->owner->client) {
 		PlayerNoise(self->owner, self->s.origin, PNOISE_IMPACT);
+	}
 
 	if (other->takedamage)
 	{
@@ -329,6 +330,7 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 	}
 	else
 	{
+
 		gi.WriteByte (svc_temp_entity);
 		gi.WriteByte (TE_BLASTER);
 		gi.WritePosition (self->s.origin);
@@ -347,9 +349,11 @@ void fire_blaster (edict_t *self, vec3_t start, vec3_t dir, int damage, int spee
 	edict_t	*bolt;
 	trace_t	tr;
 
-	VectorNormalize (dir);
+	VectorNormalize (dir); // sets the magnitude to 1, keeping the direction the same
 
 	bolt = G_Spawn();
+	if (!bolt) return;
+
 	bolt->svflags = SVF_DEADMONSTER;
 	// yes, I know it looks weird that projectiles are deadmonsters
 	// what this means is that when prediction is used against the object
@@ -370,25 +374,24 @@ void fire_blaster (edict_t *self, vec3_t start, vec3_t dir, int damage, int spee
 	bolt->s.sound = gi.soundindex ("misc/lasfly.wav");
 	bolt->owner = self;
 	bolt->touch = blaster_touch;
-	bolt->nextthink = level.time + 2;
-	bolt->think = G_FreeEdict;
+	bolt->nextthink = level.time + 2; // good for timing out if it doesn't hit anything
+	bolt->think = G_FreeEdict; // how to get memory XXX from function (rather than a call) --- gets pointer rather than actual thing???
 	bolt->dmg = damage;
 	bolt->classname = "bolt";
 	if (hyper)
 		bolt->spawnflags = 1;
-	gi.linkentity (bolt);
+	gi.linkentity (bolt); // states its ready to use
 
 	if (self->client)
-		check_dodge (self, bolt->s.origin, dir, speed);
+		check_dodge (self, bolt->s.origin, dir, speed); // MOD :: Check Dodge!
 
-	tr = gi.trace (self->s.origin, NULL, NULL, bolt->s.origin, bolt, MASK_SHOT);
+	tr = gi.trace (self->s.origin, NULL, NULL, bolt->s.origin, bolt, MASK_SHOT); // if hits space between player and muzzle/bolt origin --- using MASK_SHOT (using type SHOT)
 	if (tr.fraction < 1.0)
 	{
 		VectorMA (bolt->s.origin, -10, dir, bolt->s.origin);
 		bolt->touch (bolt, tr.ent, NULL, NULL);
 	}
 }	
-
 
 /*
 =================
@@ -563,9 +566,21 @@ void fire_grenade2 (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int 
 
 /*
 =================
-fire_rocket
+rocket_think
 =================
 */
+
+void rocket_think(edict_t* self)
+{
+	// use think to possibly move 
+	if (!self) return;
+	if (!self->owner) return;
+
+	self->owner->takedamage = DAMAGE_YES;
+	self->owner->client->ps.pmove.pm_type = PM_NORMAL;
+	G_FreeEdict(self);
+}
+
 void rocket_touch (edict_t *ent, edict_t *other, cplane_t *plane, csurface_t *surf)
 {
 	vec3_t		origin;
@@ -592,6 +607,18 @@ void rocket_touch (edict_t *ent, edict_t *other, cplane_t *plane, csurface_t *su
 	}
 	else
 	{
+		// CUSTOM STUFF
+		if (plane){
+			// set custom player function
+			gi.centerprintf(ent->owner, "GRAPPLED!");
+				// PUSH VECTOR
+			VectorMA(ent->owner->move_origin, -750, plane->normal, ent->owner->velocity);
+			// FREEZE MOVEMENT
+			ent->owner->client->ps.pmove.pm_type = PM_FREEZE;
+			// STOP DAMAGE
+			ent->owner->takedamage = DAMAGE_NO;
+		}
+
 		// don't throw any debris in net games
 		if (!deathmatch->value && !coop->value)
 		{
@@ -625,7 +652,7 @@ void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed
 	VectorCopy (start, rocket->s.origin);
 	VectorCopy (dir, rocket->movedir);
 	vectoangles (dir, rocket->s.angles);
-	VectorScale (dir, speed, rocket->velocity);
+	VectorScale (dir, speed *2, rocket->velocity);
 	rocket->movetype = MOVETYPE_FLYMISSILE;
 	rocket->clipmask = MASK_SHOT;
 	rocket->solid = SOLID_BBOX;
@@ -636,7 +663,7 @@ void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed
 	rocket->owner = self;
 	rocket->touch = rocket_touch;
 	rocket->nextthink = level.time + 8000/speed;
-	rocket->think = G_FreeEdict;
+	rocket->think = rocket_think; // G_FreeEdict;
 	rocket->dmg = damage;
 	rocket->radius_dmg = radius_damage;
 	rocket->dmg_radius = damage_radius;
@@ -811,6 +838,8 @@ void bfg_think (edict_t *self)
 	vec3_t	end;
 	int		dmg;
 	trace_t	tr;
+
+	// lasers shoot out, looking for entities to hit 
 
 	if (deathmatch->value)
 		dmg = 5;

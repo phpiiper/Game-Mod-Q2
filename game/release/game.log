@@ -1,4 +1,5 @@
-﻿H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(534,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+﻿H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppClean.targets(77,5): warning : Access to the path 'h:\steamlibrary\steamapps\common\quake 2\modq2\gamex86.dll' is denied.
+H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(534,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
   g_ai.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced parameter
   g_chase.c
@@ -203,7 +204,7 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_turret.c(278,98): warning C4100: 'poi
   g_utils.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_utils.c(396,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_weapon.c
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_weapon.c(455,68): warning C4100: 'plane': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_weapon.c(458,68): warning C4100: 'plane': unreferenced parameter
   m_actor.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_actor.c(230,65): warning C4100: 'damage': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_actor.c(230,55): warning C4100: 'kick': unreferenced parameter

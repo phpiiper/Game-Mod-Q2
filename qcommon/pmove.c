@@ -444,8 +444,11 @@ void PM_AddCurrents (vec3_t	wishvel)
 	// account for ladders
 	//
 
+	// PLP MOD :: And affect it here???
+
 	if (pml.ladder && fabs(pml.velocity[2]) <= 200)
 	{
+
 		if ((pm->viewangles[PITCH] <= -15) && (pm->cmd.forwardmove > 0))
 			wishvel[2] = 200;
 		else if ((pm->viewangles[PITCH] >= 15) && (pm->cmd.forwardmove > 0))
@@ -596,6 +599,7 @@ void PM_AirMove (void)
 		wishvel[i] = pml.forward[i]*fmove + pml.right[i]*smove;
 	wishvel[2] = 0;
 
+
 	PM_AddCurrents (wishvel);
 
 	VectorCopy (wishvel, wishdir);
@@ -611,6 +615,8 @@ void PM_AirMove (void)
 		VectorScale (wishvel, maxspeed/wishspeed, wishvel);
 		wishspeed = maxspeed;
 	}
+
+	// PLP MOD :: If on a ladder...
 	
 	if ( pml.ladder )
 	{
@@ -848,9 +854,9 @@ void PM_CheckSpecialMovement (void)
 
 	VectorMA (pml.origin, 1, flatforward, spot);
 	trace = pm->trace (pml.origin, pm->mins, pm->maxs, spot);
+	// PLP MOD :: CHECK FOR LADDER (can climb?)
 	if ((trace.fraction < 1) && (trace.contents & CONTENTS_LADDER))
 		pml.ladder = true;
-
 	// check for water jump
 	if (pm->waterlevel != 2)
 		return;
