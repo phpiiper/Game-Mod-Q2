@@ -1,26 +1,29 @@
-﻿H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppClean.targets(77,5): warning : Access to the path 'h:\steamlibrary\steamapps\common\quake 2\modq2\gamex86.dll' is denied.
-H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(534,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+﻿H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(537,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
   g_ai.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced parameter
   g_chase.c
   g_cmds.c
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(34,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(57,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(58,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(722,4): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(725,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(808,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(809,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(36,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(59,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(60,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(724,4): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(727,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(810,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(821,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(828,2): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(875,7): warning C4459: declaration of 'st' hides global declaration
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(811,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(812,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(823,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(830,2): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(877,7): warning C4459: declaration of 'st' hides global declaration
       H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_local.h(456,21):
       see declaration of 'st'
   
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(897,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(885,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(893,4): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(899,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(887,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(895,4): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(939,18): warning C4552: '!=': result of expression not used
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(944,14): warning C4047: '=': 'char *' differs in levels of indirection from 'int'
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(955,58): warning C4101: '_distance': unreferenced local variable
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(1078,6): warning C4101: 'mode': unreferenced local variable
   g_combat.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(370,51): warning C4100: 'attacker': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(370,36): warning C4100: 'targ': unreferenced parameter
@@ -60,21 +63,21 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_func.c(1960,47): warning C4100: 'infl
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_func.c(2037,59): warning C4100: 'activator': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_func.c(2037,43): warning C4100: 'other': unreferenced parameter
   g_items.c
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(43,12): warning C4211: nonstandard extension used: redefined extern to static
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(44,12): warning C4211: nonstandard extension used: redefined extern to static
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(45,12): warning C4211: nonstandard extension used: redefined extern to static
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(705,45): warning C4100: 'item': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(761,77): warning C4100: 'surf': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(761,58): warning C4100: 'plane': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(892,55): warning C4100: 'activator': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(892,39): warning C4100: 'other': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(46,12): warning C4211: nonstandard extension used: redefined extern to static
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(716,44): warning C4100: 'item': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(772,76): warning C4100: 'surf': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(772,57): warning C4100: 'plane': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(906,54): warning C4100: 'activator': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(906,38): warning C4100: 'other': unreferenced parameter
   g_main.c
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(148,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(160,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(233,7): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(235,7): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(239,9): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(252,8): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(149,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(161,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(234,7): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(236,7): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(240,9): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(253,8): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_misc.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_misc.c(31,61): warning C4100: 'activator': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_misc.c(31,45): warning C4100: 'other': unreferenced parameter
@@ -134,12 +137,12 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_monster.c(440,43): warning C4100: 'ot
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_monster.c(483,59): warning C4100: 'other': unreferenced parameter
   g_phys.c
   g_save.c
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(226,25): warning C4100: 'f': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(474,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(469,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(495,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(635,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(690,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(229,24): warning C4100: 'f': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(477,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(472,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(498,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(638,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_save.c(698,6): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   g_spawn.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_spawn.c(380,5): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_spawn.c(433,3): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -387,19 +390,20 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_tank.c(753,89): warning C4100: 'point
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_tank.c(753,60): warning C4100: 'attacker': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_tank.c(753,40): warning C4100: 'inflictor': unreferenced parameter
   p_client.c
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(70,42): warning C4100: 'self': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(179,66): warning C4100: 'damage': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(179,56): warning C4100: 'kick': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(179,43): warning C4100: 'other': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(179,28): warning C4100: 'self': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(211,46): warning C4100: 'inflictor': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(501,91): warning C4100: 'point': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(931,89): warning C4100: 'point': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(931,60): warning C4100: 'attacker': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(931,40): warning C4100: 'inflictor': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(1370,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(1375,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(1415,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(70,41): warning C4100: 'self': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(171,43): warning C4100: 'ent': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(178,65): warning C4100: 'damage': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(178,55): warning C4100: 'kick': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(178,42): warning C4100: 'other': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(178,27): warning C4100: 'self': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(210,45): warning C4100: 'inflictor': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(500,90): warning C4100: 'point': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(930,88): warning C4100: 'point': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(930,59): warning C4100: 'attacker': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(930,39): warning C4100: 'inflictor': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(1510,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(1515,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_client.c(1555,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   p_hud.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_hud.c(234,4): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_hud.c(245,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -444,6 +448,6 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1234,2): warning C4996: 'str
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1230,8): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1334,4): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   Generating Code...
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_hud.c(423,1): warning C4701: potentially uninitialized local variable 'cells' used
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\p_hud.c(432,1): warning C4701: potentially uninitialized local variable 'cells' used
      Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
   game.vcxproj -> H:\SteamLibrary\steamapps\common\Quake 2\modq2\gamex86.dll

@@ -25,6 +25,7 @@ level_locals_t	level;
 game_import_t	gi;
 game_export_t	globals;
 spawn_temp_t	st;
+plp_t plp_clients[MAX_CLIENTS];
 
 int	sm_meat_index;
 int	snd_fry;

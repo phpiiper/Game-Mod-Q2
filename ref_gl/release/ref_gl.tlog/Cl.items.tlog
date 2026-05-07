@@ -1,0 +1,13 @@
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_draw.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_draw.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_image.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_image.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_light.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_light.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_mesh.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_mesh.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_model.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_model.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_rmain.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_rmain.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_rmisc.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_rmisc.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_rsurf.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_rsurf.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\gl_warp.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\gl_warp.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\win32\glw_imp.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\glw_imp.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\q_shared.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\win32\q_shwin.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\q_shwin.obj
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\win32\qgl_win.c;H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_gl\release\qgl_win.obj

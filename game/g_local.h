@@ -1111,3 +1111,37 @@ struct edict_s
 	monsterinfo_t	monsterinfo;
 };
 
+
+// PLP Stuff
+#define	MAX_RUN_LOGS			10
+// PLP FLAGS
+#define PLP_JUMPBOOST			0x00000001
+#define PLP_SPEEDBOOST			0x00000002
+#define PLP_SLOWTIME			0x00000004
+#define	PLP_GRAPPLEFAST			0x00000008
+#define	PLP_JUMPCOUNTER			0x00000010
+#define	PLP_IMMUNITY			0x00000020
+#define	PLP_WALLCLIMB			0x00000040
+#define	PLP_DOUBLEPOWER			0x00000080
+typedef struct {
+	// :: Runs
+	int	plp_run_times[MAX_RUN_LOGS];
+	int			plp_run_count;
+	// :: Powerup
+	int			plp_flags;
+	// :: Countdowns
+	int			plpcd_JUMPBOOST;
+	int			plpcd_SPEEDBOOST;
+	int			plpcd_SLOWTIME;
+	int			plpcd_GRAPPLEFAST;
+	int			plpcd_WALLCLIMB;
+	int			plpcd_JUMPCOUNTER;
+	int			plpcd_IMMUNITY;
+	// :: other variables
+	int			plpMaxJump;
+	int			plpJumpCounter;
+	int			plpSpeedBoost;
+	int			plpCanJumpBack;
+	int			plpTimer;
+} plp_t;
+extern plp_t plp_clients[MAX_CLIENTS];
