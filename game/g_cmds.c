@@ -901,6 +901,11 @@ void Cmd_PlayerList_f(edict_t* ent)
 	gi.cprintf(ent, PRINT_HIGH, "%s", text);
 }
 
+
+
+
+
+
 /*
 CUSTOM COMMANDS
 */
@@ -1050,13 +1055,14 @@ void Cmd_PLPFlags_f(edict_t* parent) {
 	// GET PLAYER DATA
 	plp_t* plp = &plp_clients[parent - g_edicts - 1];
 	if (!plp) { return; }
-	gi.centerprintf(parent, "FLAGS :: SPEED (%s) | JUMP (%s) | WALLCLIMB (%s) | SLOW (%s) | GRAPPLE (%s) | IMMUNITY (%s)",
+	gi.centerprintf(parent, ":: FLAGS :: \nSPEED (%s) | JUMP (%s) | \nWALLCLIMB (%s) | SLOW (%s) | \nGRAPPLE (%s) | IMMUNITY (%s) | \nDOUBLEPOWER (%s)",
 		plp->plp_flags & PLP_SPEEDBOOST ? "YES" : "NO",
 		plp->plp_flags & PLP_JUMPBOOST ? "YES" : "NO",
 		plp->plp_flags & PLP_WALLCLIMB ? "YES" : "NO",
 		plp->plp_flags & PLP_SLOWTIME ? "YES" : "NO",
 		plp->plp_flags & PLP_GRAPPLEFAST ? "YES" : "NO",
-		plp->plp_flags & PLP_IMMUNITY ? "YES" : "NO"
+		plp->plp_flags & PLP_IMMUNITY ? "YES" : "NO",
+		plp->plp_flags & PLP_DOUBLEPOWER ? "YES" : "NO"
 	);
 }
 void Cmd_ToggleClimb_f(edict_t* parent) {
@@ -1069,13 +1075,11 @@ void Cmd_ToggleClimb_f(edict_t* parent) {
 	plp->plp_flags |= PLP_WALLCLIMB;
 }
 
-void Cmd_PowerupToggle_f(edict_t* parent) {
+void PowerupToggle(edict_t* parent, char* choice) {
 	if (!parent || !parent->client) { return; }
 	// GET PLAYER DATA
 	plp_t* plp = &plp_clients[parent - g_edicts - 1];
 	if (!plp) { return; }
-	char* name;
-	int mode;
 	qboolean setAllTrue = false;
 	qboolean setAllFalse = false;
 	int time = 1000; // Duration of powerup
@@ -1083,22 +1087,17 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		time = 2000;
 	}
 
-	name = gi.args();
-
-	gi.centerprintf(parent, "%s", name);
-
-	if (Q_stricmp(name, "allY") == 0) {
+	if (Q_stricmp(choice, "allY") == 0) {
 		setAllTrue = true;
 	}
-	if (Q_stricmp(name, "allN") == 0) {
+	if (Q_stricmp(choice, "allN") == 0) {
 		setAllFalse = true;
 	}
-
 
 	if (setAllTrue) { gi.centerprintf(parent, "ADD [ALL] Powerups"); }
 	if (setAllFalse) { gi.centerprintf(parent, "Remove [ALL] Powerups"); }
 	// [1] SPEED powerup
-	if (setAllTrue || Q_stricmp(name, "speed") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "speed") == 0) {
 		gi.centerprintf(parent, "Added [SPEED] Powerup");
 		plp->plp_flags |= PLP_SPEEDBOOST;	// ADD FLAG
 		plp->plpcd_SPEEDBOOST = time;		// SET FLAG COUNTDOWN
@@ -1110,7 +1109,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plpSpeedBoost = 0;
 	}
 	// [2] JUMP powerup
-	if (setAllTrue || Q_stricmp(name, "jump") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "jump") == 0) {
 		gi.centerprintf(parent, "Added [jump] Powerup");
 		plp->plp_flags |= PLP_JUMPBOOST;	// ADD FLAG
 		plp->plpcd_JUMPBOOST = time;		// SET FLAG COUNTDOWN
@@ -1120,7 +1119,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plpcd_JUMPBOOST = 0;
 	}
 	// [ ] WALLCLIMB powerup
-	if (setAllTrue || Q_stricmp(name, "climb") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "climb") == 0) {
 		gi.centerprintf(parent, "Added [climb] Powerup");
 		plp->plp_flags |= PLP_WALLCLIMB;
 	}
@@ -1128,7 +1127,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plp_flags &= ~PLP_WALLCLIMB;
 	}
 	// [3] SLOWTIME powerup
-	if (setAllTrue || Q_stricmp(name, "slowtime") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "slowtime") == 0) {
 		gi.centerprintf(parent, "Added [slowtime] Powerup");
 		plp->plp_flags |= PLP_SLOWTIME;	// ADD FLAG
 		plp->plpcd_SLOWTIME = time;		// SET FLAG COUNTDOWN
@@ -1138,7 +1137,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plpcd_SLOWTIME = 0;
 	}
 	// [4] GRAPPLEFAST powerup
-	if (setAllTrue || Q_stricmp(name, "grapple") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "grapple") == 0) {
 		gi.centerprintf(parent, "Added [grapple] Powerup");
 		plp->plp_flags |= PLP_GRAPPLEFAST;	// ADD FLAG
 		plp->plpcd_GRAPPLEFAST = time;		// SET FLAG COUNTDOWN
@@ -1148,7 +1147,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plpcd_GRAPPLEFAST = 0;
 	}
 	// [5] JUMPCOUNTER powerup
-	if (setAllTrue || Q_stricmp(name, "jumpcounter") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "jumpcounter") == 0) {
 		gi.centerprintf(parent, "Added [jumpcounter] Powerup");
 		plp->plp_flags |= PLP_JUMPCOUNTER;	// ADD FLAG
 		plp->plpcd_JUMPCOUNTER = time;		// SET FLAG COUNTDOWN
@@ -1158,7 +1157,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plpcd_JUMPCOUNTER = 0;
 	}
 	// [6] IMMUNITY powerup
-	if (setAllTrue || Q_stricmp(name, "immunity") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "immunity") == 0) {
 		gi.centerprintf(parent, "Added [immunity] Powerup");
 		plp->plp_flags |= PLP_IMMUNITY;	// ADD FLAG
 	}
@@ -1166,7 +1165,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plp_flags &= ~PLP_IMMUNITY;
 	}
 	// [7] DOUBLEPOWER powerup
-	if (setAllTrue || Q_stricmp(name, "doublepower") == 0) {
+	if (setAllTrue || Q_stricmp(choice, "doublepower") == 0) {
 		gi.centerprintf(parent, "Added [doublepower] Powerup");
 		plp->plp_flags |= PLP_DOUBLEPOWER;	// ADD FLAG
 	}
@@ -1174,6 +1173,18 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 		plp->plp_flags &= ~PLP_DOUBLEPOWER;
 	}
 
+}
+
+void Cmd_PowerupToggle_f(edict_t* parent) {
+	if (!parent || !parent->client) { return; }
+	// GET PLAYER DATA
+	plp_t* plp = &plp_clients[parent - g_edicts - 1];
+	if (!plp) { return; }
+	if (plp->plpTimer == -1) {
+		// NOT IN GAME
+		gi.centerprintf(parent, "Powerups activate only in-game!");
+	}
+	PowerupToggle(parent, gi.args());
 }
 
 
@@ -1206,7 +1217,8 @@ void Cmd_PLPStop_f(edict_t* parent) {
 		plp->plp_run_times[MAX_RUN_LOGS - 1] = endTime;
 	}
 	// 
-	gi.centerprintf(parent, "Stopping Time at [%d]", endTime);
+	// gi.centerprintf(parent, "Stopping Time at [%d]", endTime);
+	PowerupToggle(parent, "allN");
 	plp->plpTimer = -1;
 }
 
@@ -1250,13 +1262,37 @@ void Cmd_PLPStartGame_f(edict_t* parent) {
 	// TP PLAYER
 	/*
 		START
-
-		END : 1601.625, 965.5, 1048.125
 	*/
-	vec3_t startOrigin = { 1601.625, 965.5, 1048.125 };
+	vec3_t startOrigin;
+	vec3_t endOrigin;
+	int originRoll = rand() % 3;
+	if (originRoll == 0) {
+		VectorSet(endOrigin, 1601.625, 965.5, 1048.125);
+	}
+	else if (originRoll == 2) {
+		VectorSet(endOrigin, 726.875, 74.5, 920.125);
+	}
+	else if (originRoll == 3) {
+		VectorSet(endOrigin, 1104.75, 537.876, 472.125);
+	}
+	VectorSet(startOrigin, -112.5, 237.875, 664.125);
 	VectorCopy(startOrigin, parent->s.origin);
 	// START TIMER
 	Cmd_PLPStart_f(parent);
+	// SPAWN END ITEM
+	edict_t* ent;
+	gitem_t* item;
+	item = FindItem("Pyramid Key");
+	if (!item) {
+		gi.centerprintf(parent,"Item not found...!");
+		return; 
+	}
+	ent = G_Spawn();
+	ent->classname = item->classname;
+	ent->item = item;
+	VectorCopy(endOrigin, ent->s.origin);
+	SpawnItem(ent, item);
+	gi.centerprintf(parent,"KEY spawned at: (%f, %f, %f)", ent->s.origin[0], ent->s.origin[1], ent->s.origin[2]);
 }
 
 void Cmd_PLPRandom_f(edict_t* parent) {
@@ -1382,7 +1418,7 @@ void ClientCommand(edict_t* ent)
 	else if (Q_stricmp(cmd, "plpTime") == 0)
 		Cmd_PLPTime_f(ent);
 	else if (Q_stricmp(cmd, "plpViewTimes") == 0)
-		Cmd_PLPViewTimes_f(ent);
+		Cmd_PLPViewTimes_f(ent);	
 	else if (Q_stricmp(cmd, "plpStartGame") == 0)
 		Cmd_PLPStartGame_f(ent);
 	else if (Q_stricmp(cmd, "plpRoll") == 0)

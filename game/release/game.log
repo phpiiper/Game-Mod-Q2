@@ -20,10 +20,9 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(877,7): warning C4459: declara
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(899,3): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(887,3): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(895,4): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(939,18): warning C4552: '!=': result of expression not used
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(944,14): warning C4047: '=': 'char *' differs in levels of indirection from 'int'
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(955,58): warning C4101: '_distance': unreferenced local variable
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(1078,6): warning C4101: 'mode': unreferenced local variable
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(944,18): warning C4552: '!=': result of expression not used
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(949,14): warning C4047: '=': 'char *' differs in levels of indirection from 'int'
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(960,58): warning C4101: '_distance': unreferenced local variable
   g_combat.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(370,51): warning C4100: 'attacker': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(370,36): warning C4100: 'targ': unreferenced parameter
@@ -66,11 +65,12 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_func.c(2037,43): warning C4100: 'othe
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(44,12): warning C4211: nonstandard extension used: redefined extern to static
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(45,12): warning C4211: nonstandard extension used: redefined extern to static
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(46,12): warning C4211: nonstandard extension used: redefined extern to static
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(716,44): warning C4100: 'item': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(772,76): warning C4100: 'surf': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(772,57): warning C4100: 'plane': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(906,54): warning C4100: 'activator': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(906,38): warning C4100: 'other': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(426,34): warning C4033: 'Pickup_Key' must return a value
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(724,44): warning C4100: 'item': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(780,76): warning C4100: 'surf': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(780,57): warning C4100: 'plane': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(949,54): warning C4100: 'activator': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(949,38): warning C4100: 'other': unreferenced parameter
   g_main.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(149,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(161,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -227,6 +227,7 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_berserk.c(381,92): warning C4100: 'po
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_berserk.c(381,63): warning C4100: 'attacker': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_berserk.c(381,43): warning C4100: 'inflictor': unreferenced parameter
   Generating Code...
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(462,1): warning C4715: 'Pickup_Key': not all control paths return a value
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(249,1): warning C4701: potentially uninitialized local variable 'index' used
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(209,1): warning C4701: potentially uninitialized local variable 'power' used
   Compiling...

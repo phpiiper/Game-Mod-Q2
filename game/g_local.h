@@ -1145,3 +1145,6 @@ typedef struct {
 	int			plpTimer;
 } plp_t;
 extern plp_t plp_clients[MAX_CLIENTS];
+
+void PowerupToggle(edict_t* parent, char* choice);
+void Cmd_PLPStop_f(edict_t* parent);

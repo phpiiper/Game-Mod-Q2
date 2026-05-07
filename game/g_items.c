@@ -422,6 +422,25 @@ void	Use_Silencer(edict_t* ent, gitem_t* item)
 
 qboolean Pickup_Key(edict_t* ent, edict_t* other)
 {
+	// PLP INTERVENTION :: assume key that is being picked up is most likely going to be the end game key
+	if (!other || !other->client) { return; }
+	plp_t* plp = &plp_clients[ent - g_edicts - 1];
+	if (plp) {
+		if (plp->plpTimer != -1) {
+			// END GAME
+			gi.centerprintf(other, "GAME END!");
+			// -> respawn back to startOrigin
+			vec3_t startOrigin = { -112.5, 237.875, 664.125 };
+			VectorCopy(startOrigin, other->s.origin);
+			int stop = plp->plpTimer;
+			// -> stop timer
+			Cmd_PLPStop_f(other);
+			// -> YOU WIN [time]
+			gi.centerprintf(other, "YOU WIN! \nTime: [%d]", stop);
+		}
+	}
+
+	// END PLP INT
 	if (coop->value)
 	{
 		if (strcmp(ent->classname, "key_power_cube") == 0)
@@ -802,8 +821,43 @@ void Touch_Item(edict_t* ent, edict_t* other, cplane_t* plane, csurface_t* surf)
 			gi.sound(other, CHAN_ITEM, gi.soundindex(ent->item->pickup_sound), 1, ATTN_NORM, 0);
 		}
 		// PLP :: affect all items
-		int			plpId = (rand() % 7); // Seven types
-		gi.centerprintf(other, "[PLP Powerup] Random Powerup Index: %d", plpId);
+		// 25% chance of powerup...
+		int isPowerup = (rand() % 100);
+		if (isPowerup > 25) { return; }
+		int			pid = (rand() % 7); // 6 types
+		/*
+			- Jump Boost | Increase height of jumping
+			- Climb Wall | Enable you to climb walls
+			- Slow Time | Half the speed of the timer
+			- Grapple Speed | Increase the grapple speed 
+			- Add Multi-Jump (2x -> 3x) | increase double to triple jump
+			- Double Powerups | double the duration of powerups when received
+		*/
+		gi.centerprintf(other, "[PLP Powerup] Random Powerup Index: %d", pid);
+		switch (pid)
+		{
+		case 0:
+			PowerupToggle(other, "doublepower");
+			break;
+		case 1:
+			PowerupToggle(other, "jump");
+			break;
+		case 2:
+			PowerupToggle(other, "climb");
+			break;
+		case 3:
+			PowerupToggle(other, "slowtime");
+			break;
+		case 4:
+			PowerupToggle(other, "grapple");
+			break;
+		case 5:
+			PowerupToggle(other, "jumpcounter");
+			break;
+		case 6:
+			PowerupToggle(other, "immunity");
+			break;
+		}
 	}
 
 	if (!(ent->spawnflags & ITEM_TARGETS_USED))
