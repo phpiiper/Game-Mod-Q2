@@ -1289,11 +1289,11 @@ void Cmd_PLPStartGame_f(edict_t* parent) {
 	if (originRoll == 0) {
 		VectorSet(endOrigin, 1601.625, 965.5, 1048.125);
 	}
-	else if (originRoll == 2) {
+	else if (originRoll == 1) {
 		VectorSet(endOrigin, 726.875, 74.5, 920.125);
 	}
 	/*
-	else if (originRoll == 3) {
+	else if (originRoll == 2) {
 		VectorSet(endOrigin, 1104.75, 537.876, 472.125);
 	}
 	*/
