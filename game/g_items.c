@@ -428,17 +428,16 @@ qboolean Pickup_Key(edict_t* ent, edict_t* other)
 	if (plp) {
 		if (plp->plpTimer != -1) {
 			// END GAME
-			gi.centerprintf(other, "GAME END!");
 			// -> respawn back to startOrigin
 			vec3_t startOrigin = { -112.5, 237.875, 664.125 };
 			VectorCopy(startOrigin, other->s.origin);
 			int stop = plp->plpTimer;
+			// -> YOU WIN [time]
+			gi.centerprintf(other, "YOU WIN! \nTime: [%d]", stop);
 			// -> stop timer
 			Cmd_PLPStop_f(other);
 			// -> hide custom ui (if visible)
 			other->client->showplp = false;
-			// -> YOU WIN [time]
-			gi.centerprintf(other, "YOU WIN! \nTime: [%d]", stop);
 		}
 	}
 

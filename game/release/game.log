@@ -23,7 +23,7 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(899,4): warning C4996: 'sprint
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(948,18): warning C4552: '!=': result of expression not used
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(953,14): warning C4047: '=': 'char *' differs in levels of indirection from 'int'
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(964,58): warning C4101: '_distance': unreferenced local variable
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(1354,2): warning C4013: 'ED_CallSpawn' undefined; assuming extern returning int
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_cmds.c(1380,2): warning C4013: 'ED_CallSpawn' undefined; assuming extern returning int
   g_combat.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(370,51): warning C4100: 'attacker': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(370,36): warning C4100: 'targ': unreferenced parameter
@@ -67,12 +67,12 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(44,12): warning C4211: nonsta
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(45,12): warning C4211: nonstandard extension used: redefined extern to static
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(46,12): warning C4211: nonstandard extension used: redefined extern to static
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(426,34): warning C4033: 'Pickup_Key' must return a value
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(727,44): warning C4100: 'item': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(804,2): warning C4013: 'ED_CallSpawn' undefined; assuming extern returning int
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(816,76): warning C4100: 'surf': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(816,57): warning C4100: 'plane': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(996,54): warning C4100: 'activator': unreferenced parameter
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(996,38): warning C4100: 'other': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(726,44): warning C4100: 'item': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(803,2): warning C4013: 'ED_CallSpawn' undefined; assuming extern returning int
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(815,76): warning C4100: 'surf': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(815,57): warning C4100: 'plane': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(995,54): warning C4100: 'activator': unreferenced parameter
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(995,38): warning C4100: 'other': unreferenced parameter
   g_main.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(149,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_main.c(161,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -229,7 +229,7 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_berserk.c(381,92): warning C4100: 'po
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_berserk.c(381,63): warning C4100: 'attacker': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\m_berserk.c(381,43): warning C4100: 'inflictor': unreferenced parameter
   Generating Code...
-H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(465,1): warning C4715: 'Pickup_Key': not all control paths return a value
+H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_items.c(464,1): warning C4715: 'Pickup_Key': not all control paths return a value
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(249,1): warning C4701: potentially uninitialized local variable 'index' used
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\g_combat.c(209,1): warning C4701: potentially uninitialized local variable 'power' used
   Compiling...

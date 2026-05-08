@@ -1025,6 +1025,32 @@ void Cmd_JumpBack_f(edict_t* parent) {
 	parent->velocity[1] -= forward[1] * speed * 1.5;
 	parent->velocity[2] += speed * 0.75;
 }
+
+void Cmd_JumpForward_f(edict_t* parent) {
+	// edict_t* self;
+	if (!parent || !parent->client) return;
+	// GET PLAYER DATA
+	plp_t* plp = &plp_clients[parent - g_edicts - 1];
+	if (!plp) { return; }
+	if (!plp->plpCanJumpBack) return; // DONT JUMP BACK IF [IN-AIR]
+	vec3_t forward;
+	vec3_t angles;
+	VectorCopy(parent->client->v_angle, angles);
+	AngleVectors(angles, forward, NULL, NULL);
+	forward[2] = 0.0f;
+	VectorNormalize(forward);
+	float speed = 300.0f;
+	// IF JUMP BOOST	
+	if (plp->plp_flags & PLP_JUMPBOOST) {
+		// gi.centerprintf(parent, "Double Jump | Boost ON");
+		speed *= 1.75;
+	}
+
+	// gi.centerprintf(parent, "Velocity: (%f, %f, %f) | Speed: (%f)", forward[0], forward[1], forward[2], speed);
+	parent->velocity[0] += forward[0] * speed * 1.5;
+	parent->velocity[1] += forward[1] * speed * 1.5;
+	parent->velocity[2] += speed * 0.75;
+}
 void Cmd_DoubleJump_f(edict_t* parent) {
 	// edict_t* self;
 	if (!parent || !parent->client) return;
@@ -1184,7 +1210,7 @@ void Cmd_PowerupToggle_f(edict_t* parent) {
 
 void Cmd_PLPStart_f(edict_t* parent) {
 	if (!parent || !parent->client) { return; }
-	gi.centerprintf(parent, "Starting Timer!");
+	// gi.centerprintf(parent, "Starting Timer!");
 	// GET PLAYER DATA
 	plp_t* plp = &plp_clients[parent - g_edicts - 1];
 	if (!plp) { return; }
@@ -1450,6 +1476,8 @@ void ClientCommand(edict_t* ent)
 		Cmd_Grapple_f(ent);
 	else if (Q_stricmp(cmd, "jumpback") == 0)
 		Cmd_JumpBack_f(ent);
+	else if (Q_stricmp(cmd, "jumpforward") == 0)
+		Cmd_JumpForward_f(ent);
 	else if (Q_stricmp(cmd, "doublejump") == 0)
 		Cmd_DoubleJump_f(ent);
 	else if (Q_stricmp(cmd, "plpFlags") == 0)

@@ -53,6 +53,7 @@ H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(254,5): warning MSB8
 H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(254,5): warning MSB8065: Custom build for item "r_surf8.asm" succeeded, but specified output "h:\piper2\njit\it266\q2\game-mod-q2\release\.obj" has not been created. This may cause incremental build to work incorrectly.
 H:\VS\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(254,5): warning MSB8065: Custom build for item "r_varsa.asm" succeeded, but specified output "h:\piper2\njit\it266\q2\game-mod-q2\release\.obj" has not been created. This may cause incremental build to work incorrectly.
   q_shared.c
+  q_shwin.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(266,40): warning C4100: 'f': unreferenced parameter
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(312,7): warning C4459: declaration of 'i' hides global declaration
       H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(305,7):
@@ -88,7 +89,6 @@ H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1163,7): warning C4459: decl
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1234,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1230,8): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\game\q_shared.c(1334,4): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-  q_shwin.c
   r_aclip.c
   r_alias.c
 H:\piper2\NJIT\IT266\q2\Game-Mod-Q2\ref_soft\r_alias.c(108,16): warning C4189: 'minz': local variable is initialized but not referenced
