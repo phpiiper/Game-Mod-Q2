@@ -1360,7 +1360,6 @@ void PLPCheckStates(edict_t* ent) {
 		plp->plpcd_JUMPBOOST -= 1;					// AT EVERY FRAME, -1 to FLAG countdown
 		if (plp->plpcd_JUMPBOOST < 0) {				// IF FLAG COUNTDOWN < 0
 			plp->plp_flags &= ~PLP_JUMPBOOST;		// > REMOVE FLAG
-			gi.centerprintf(ent, "REMOVE JUMPBOOST flag");
 		}
 	}
 
@@ -1369,7 +1368,6 @@ void PLPCheckStates(edict_t* ent) {
 		plp->plpcd_SLOWTIME -= 1;					// AT EVERY FRAME, -1 to FLAG countdown
 		if (plp->plpcd_SLOWTIME < 0) {				// IF FLAG COUNTDOWN < 0
 			plp->plp_flags &= ~PLP_SLOWTIME;			// > REMOVE FLAG
-			gi.centerprintf(ent, "REMOVE SLOWTIME flag");
 		}
 	}
 
@@ -1378,7 +1376,6 @@ void PLPCheckStates(edict_t* ent) {
 		plp->plpcd_GRAPPLEFAST -= 1;				// AT EVERY FRAME, -1 to FLAG countdown
 		if (plp->plpcd_GRAPPLEFAST < 0) {			// IF FLAG COUNTDOWN < 0
 			plp->plp_flags &= ~PLP_GRAPPLEFAST;		// > REMOVE FLAG
-			gi.centerprintf(ent, "REMOVE GRAPPLEFAST flag");
 		}
 	}
 
@@ -1389,7 +1386,6 @@ void PLPCheckStates(edict_t* ent) {
 		if (plp->plpcd_JUMPCOUNTER < 0) {			// IF FLAG COUNTDOWN < 0
 			plp->plp_flags &= ~PLP_JUMPCOUNTER;		// > REMOVE FLAG
 			plp->plpMaxJump = 2;
-			gi.centerprintf(ent, "REMOVE JUMPCOUNTER flag");
 		}
 	}
 	// CHECK FOR IMMUNITY
@@ -1399,15 +1395,20 @@ void PLPCheckStates(edict_t* ent) {
 		if (plp->plpcd_IMMUNITY < 0) {				// IF FLAG COUNTDOWN < 0
 			plp->plp_flags &= ~PLP_IMMUNITY;			// > REMOVE FLAG
 			ent->flags &= ~FL_NOTARGET;
-			gi.centerprintf(ent, "REMOVE IMMUNITY flag");
 		}
 	}
 	// CHECK FOR DOUBLEPOWER
 	if (plp->plp_flags & PLP_DOUBLEPOWER) {			// CHECK FLAG IS PUT UP
-		plp->plpcd_JUMPBOOST -= 1;					// AT EVERY FRAME, -1 to FLAG countdown
-		if (plp->plpcd_JUMPBOOST < 0) {				// IF FLAG COUNTDOWN < 0
+		plp->plpcd_DOUBLEPOWER -= 1;					// AT EVERY FRAME, -1 to FLAG countdown
+		if (plp->plpcd_DOUBLEPOWER< 0) {				// IF FLAG COUNTDOWN < 0
 			plp->plp_flags &= ~PLP_DOUBLEPOWER;		// > REMOVE FLAG
-			gi.centerprintf(ent, "REMOVE DOUBLEPOWER flag");
+		}
+	}
+	// CHECK FOR WALLCLIMB
+	if (plp->plp_flags & PLP_WALLCLIMB) {			// CHECK FLAG IS PUT UP
+		plp->plpcd_WALLCLIMB -= 1;					// AT EVERY FRAME, -1 to FLAG countdown
+		if (plp->plpcd_WALLCLIMB< 0) {				// IF FLAG COUNTDOWN < 0
+			plp->plp_flags &= ~PLP_WALLCLIMB;		// > REMOVE FLAG
 		}
 	}
 }
@@ -1816,6 +1817,13 @@ void ClientThink(edict_t* ent, usercmd_t* ucmd)
 				plp->plpCanJumpBack = false;
 			}
 		}
+
+
+		// PLP :: when in-game, jumping into water is insta death
+		if (plp && plp->plpTimer > 0 && pm.waterlevel > 0 && ent->health != 0) {
+			T_Damage(ent, world, world, vec3_origin, ent->s.origin, vec3_origin, 10000, 0, DAMAGE_NO_ARMOR, MOD_WATER);
+		}
+
 
 		if (ent->deadflag)
 		{

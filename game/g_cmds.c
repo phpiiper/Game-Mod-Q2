@@ -474,6 +474,8 @@ void Cmd_Inven_f(edict_t* ent)
 
 	cl->showscores = false;
 	cl->showhelp = false;
+	cl->showplp = false;
+	cl->showplptimes = false;
 
 	if (cl->showinventory)
 	{
@@ -667,6 +669,8 @@ void Cmd_PutAway_f(edict_t* ent)
 	ent->client->showscores = false;
 	ent->client->showhelp = false;
 	ent->client->showinventory = false;
+	ent->client->showplp = false;
+	ent->client->showplptimes = false;
 }
 
 
@@ -972,7 +976,7 @@ void Cmd_Grapple_f(edict_t* parent) {
 	VectorMA(start, 2048, forward, end);
 	trace_t tr = gi.trace(start, NULL, NULL, end, parent, MASK_SHOT);
 	if (tr.fraction == 1.0f || (tr.surface && tr.surface->flags & SURF_SKY)) {
-		gi.centerprintf(parent, "No surface found");
+		// gi.centerprintf(parent, "No surface found");
 		return;
 	}
 
@@ -981,13 +985,13 @@ void Cmd_Grapple_f(edict_t* parent) {
 	VectorSubtract(traceTarget, parent->s.origin, pullDir);
 	VectorNormalize(pullDir);
 
-	gi.centerprintf(parent, "Grapple!");
+	// gi.centerprintf(parent, "Grapple!");
 	// IF GRAPPLE BOOST	
 	// GET PLAYER DATA
 	plp_t* plp = &plp_clients[parent - g_edicts - 1];
 	if (!plp) { return; }
 	if (plp->plp_flags & PLP_JUMPBOOST) {
-		gi.centerprintf(parent, "Grapple | Boost ON");
+		// gi.centerprintf(parent, "Grapple | Boost ON");
 		SPEED *= 1.75;
 	}
 	VectorScale(pullDir, SPEED, parent->velocity);
@@ -1024,10 +1028,10 @@ void Cmd_JumpBack_f(edict_t* parent) {
 void Cmd_DoubleJump_f(edict_t* parent) {
 	// edict_t* self;
 	if (!parent || !parent->client) return;
-	// IF COUNTER IS MAX (CANNOT ADD)
 	// GET PLAYER DATA
 	plp_t* plp = &plp_clients[parent - g_edicts - 1];
 	if (!plp) { return; }
+	// IF COUNTER IS MAX (CANNOT ADD)
 	if (plp->plpJumpCounter >= plp->plpMaxJump) {
 		return; // don't activate if counter is at max
 	}
@@ -1035,7 +1039,6 @@ void Cmd_DoubleJump_f(edict_t* parent) {
 	vec3_t angles;
 	VectorCopy(parent->client->v_angle, angles);
 	AngleVectors(angles, NULL, NULL, up);
-	VectorNormalize(up);
 	float speed = 300.0f;
 	// IF JUMP BOOST	
 	if (plp->plp_flags & PLP_JUMPBOOST) {
@@ -1071,7 +1074,6 @@ void Cmd_ToggleClimb_f(edict_t* parent) {
 	// GET PLAYER DATA
 	plp_t* plp = &plp_clients[parent - g_edicts - 1];
 	if (!plp) { return; }
-	gi.centerprintf(parent, "Toggle [CLIMBING] ON");
 	plp->plp_flags |= PLP_WALLCLIMB;
 }
 
@@ -1098,7 +1100,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	if (setAllFalse) { gi.centerprintf(parent, "Remove [ALL] Powerups"); }
 	// [1] SPEED powerup
 	if (setAllTrue || Q_stricmp(choice, "speed") == 0) {
-		gi.centerprintf(parent, "Added [SPEED] Powerup");
 		plp->plp_flags |= PLP_SPEEDBOOST;	// ADD FLAG
 		plp->plpcd_SPEEDBOOST = time;		// SET FLAG COUNTDOWN
 		plp->plpSpeedBoost = 1800;
@@ -1110,7 +1111,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [2] JUMP powerup
 	if (setAllTrue || Q_stricmp(choice, "jump") == 0) {
-		gi.centerprintf(parent, "Added [jump] Powerup");
 		plp->plp_flags |= PLP_JUMPBOOST;	// ADD FLAG
 		plp->plpcd_JUMPBOOST = time;		// SET FLAG COUNTDOWN
 	}
@@ -1120,7 +1120,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [ ] WALLCLIMB powerup
 	if (setAllTrue || Q_stricmp(choice, "climb") == 0) {
-		gi.centerprintf(parent, "Added [climb] Powerup");
 		plp->plp_flags |= PLP_WALLCLIMB;
 	}
 	else if (setAllFalse) {
@@ -1128,7 +1127,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [3] SLOWTIME powerup
 	if (setAllTrue || Q_stricmp(choice, "slowtime") == 0) {
-		gi.centerprintf(parent, "Added [slowtime] Powerup");
 		plp->plp_flags |= PLP_SLOWTIME;	// ADD FLAG
 		plp->plpcd_SLOWTIME = time;		// SET FLAG COUNTDOWN
 	}
@@ -1138,7 +1136,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [4] GRAPPLEFAST powerup
 	if (setAllTrue || Q_stricmp(choice, "grapple") == 0) {
-		gi.centerprintf(parent, "Added [grapple] Powerup");
 		plp->plp_flags |= PLP_GRAPPLEFAST;	// ADD FLAG
 		plp->plpcd_GRAPPLEFAST = time;		// SET FLAG COUNTDOWN
 	}
@@ -1148,7 +1145,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [5] JUMPCOUNTER powerup
 	if (setAllTrue || Q_stricmp(choice, "jumpcounter") == 0) {
-		gi.centerprintf(parent, "Added [jumpcounter] Powerup");
 		plp->plp_flags |= PLP_JUMPCOUNTER;	// ADD FLAG
 		plp->plpcd_JUMPCOUNTER = time;		// SET FLAG COUNTDOWN
 	}
@@ -1158,7 +1154,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [6] IMMUNITY powerup
 	if (setAllTrue || Q_stricmp(choice, "immunity") == 0) {
-		gi.centerprintf(parent, "Added [immunity] Powerup");
 		plp->plp_flags |= PLP_IMMUNITY;	// ADD FLAG
 	}
 	else if (setAllFalse) {
@@ -1166,7 +1161,6 @@ void PowerupToggle(edict_t* parent, char* choice) {
 	}
 	// [7] DOUBLEPOWER powerup
 	if (setAllTrue || Q_stricmp(choice, "doublepower") == 0) {
-		gi.centerprintf(parent, "Added [doublepower] Powerup");
 		plp->plp_flags |= PLP_DOUBLEPOWER;	// ADD FLAG
 	}
 	else if (setAllFalse) {
@@ -1265,16 +1259,18 @@ void Cmd_PLPStartGame_f(edict_t* parent) {
 	*/
 	vec3_t startOrigin;
 	vec3_t endOrigin;
-	int originRoll = rand() % 3;
+	int originRoll = rand() % 2;
 	if (originRoll == 0) {
 		VectorSet(endOrigin, 1601.625, 965.5, 1048.125);
 	}
 	else if (originRoll == 2) {
 		VectorSet(endOrigin, 726.875, 74.5, 920.125);
 	}
+	/*
 	else if (originRoll == 3) {
 		VectorSet(endOrigin, 1104.75, 537.876, 472.125);
 	}
+	*/
 	VectorSet(startOrigin, -112.5, 237.875, 664.125);
 	VectorCopy(startOrigin, parent->s.origin);
 	// START TIMER
@@ -1293,6 +1289,8 @@ void Cmd_PLPStartGame_f(edict_t* parent) {
 	VectorCopy(endOrigin, ent->s.origin);
 	SpawnItem(ent, item);
 	gi.centerprintf(parent,"KEY spawned at: (%f, %f, %f)", ent->s.origin[0], ent->s.origin[1], ent->s.origin[2]);
+	// show UI
+	parent->client->showplp = true;
 }
 
 void Cmd_PLPRandom_f(edict_t* parent) {
@@ -1307,6 +1305,55 @@ void Cmd_PLPRandom_f(edict_t* parent) {
 	gi.centerprintf(parent, "[0 - %d] Roll: %d",max-1,roll);
 }
 
+void Cmd_PLPUI_f(edict_t* ent)
+{
+	if (ent->client->showplp) {
+		ent->client->showplp = false;
+		return;
+	}
+
+	ent->client->showplp = true;
+}
+void Cmd_PLPUITimes_f(edict_t* ent)
+{
+	if (ent->client->showplptimes) {
+		ent->client->showplptimes = false;
+		return;
+	}
+
+	ent->client->showplptimes = true;
+}
+
+
+/*
+	PLP
+*/
+
+// SPAWN ENEMY
+
+
+void PLPSG(edict_t* parent)
+{
+	edict_t* enemy;
+	vec3_t  spawn_origin;
+	vec3_t  forward, right, up;
+
+	if (!parent || !parent->client) { return; }
+
+	enemy = G_Spawn();
+
+	AngleVectors(parent->client->v_angle, forward, right, up);
+	VectorMA(parent->s.origin, 128, forward, spawn_origin);
+	spawn_origin[2] += 16;
+
+	VectorCopy(spawn_origin, enemy->s.origin);
+	VectorCopy(parent->s.angles, enemy->s.angles);
+
+	enemy->classname = "monster_gladiator";
+
+	ED_CallSpawn(enemy);
+	gi.centerprintf(parent, "A Gladiator has spawned!");
+}
 
 /*
 =================
@@ -1418,11 +1465,18 @@ void ClientCommand(edict_t* ent)
 	else if (Q_stricmp(cmd, "plpTime") == 0)
 		Cmd_PLPTime_f(ent);
 	else if (Q_stricmp(cmd, "plpViewTimes") == 0)
-		Cmd_PLPViewTimes_f(ent);	
+		Cmd_PLPViewTimes_f(ent);
 	else if (Q_stricmp(cmd, "plpStartGame") == 0)
 		Cmd_PLPStartGame_f(ent);
 	else if (Q_stricmp(cmd, "plpRoll") == 0)
 		Cmd_PLPRandom_f(ent);
+	else if (Q_stricmp(cmd, "plpUI") == 0)
+		Cmd_PLPUI_f(ent);
+	else if (Q_stricmp(cmd, "plpUITimes") == 0)
+		Cmd_PLPUITimes_f(ent);
+	else if (Q_stricmp(cmd, "plpSG") == 0)
+		PLPSG(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f(ent, false, true);
 }
+

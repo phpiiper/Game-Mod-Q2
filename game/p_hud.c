@@ -277,6 +277,8 @@ void Cmd_Score_f(edict_t* ent)
 {
 	ent->client->showinventory = false;
 	ent->client->showhelp = false;
+	ent->client->showplp = false;
+	ent->client->showplptimes = false;
 
 	if (!deathmatch->value && !coop->value)
 		return;
@@ -363,6 +365,8 @@ void Cmd_Help_f(edict_t* ent)
 
 	ent->client->showinventory = false;
 	ent->client->showscores = false;
+	ent->client->showplp = false;
+	ent->client->showplptimes = false;
 
 	if (ent->client->showhelp && (ent->client->pers.game_helpchanged == game.helpchanged))
 	{
@@ -375,6 +379,98 @@ void Cmd_Help_f(edict_t* ent)
 	HelpComputer(ent);
 }
 
+
+
+/*
+===============
+PLPUI
+===============
+*/
+void PLPComputer(edict_t* ent)
+{
+	char	string[1024];
+	int timer;
+	plp_t* plp;
+	if (!ent || !ent->client) { return; }
+	else {
+		// GET PLAYER DATA
+		plp = &plp_clients[ent - g_edicts - 1];
+		if (!plp) { return; }
+		timer = plp->plpTimer;
+	}
+
+	// send the layout
+	Com_sprintf(string, sizeof(string),
+		"xl 54 yt 44 string2 \"%s\" "		// IN GAME
+		"xl 54 yt 94 string2 \"TIME: %d\" "		// TIMER
+		"xr -240 yb -68 string2 \"DOUBLE POWERUP TIME (%s) | %d\" "		// POWERUP 1 :: DOUBLEPOWER
+		"xr -240 yb -88 string2 \"BUNNY HOP (%s) | %d\" "		// POWERUP 2 :: JUMPBOOST
+		"xr -240 yb -108 string2 \"WALL CLIMB (%s) | %d\" "		// POWERUP 3 :: WALL CLIMB
+		"xr -240 yb -128 string2 \"SLOW TIMER (%s) | %d\" "		// POWERUP 4 :: SLOW TIME
+		"xr -240 yb -148 string2 \"FAST GRAPPLE (%s) | %d\" "		// POWERUP 5 :: GRAPPLE FAST
+		"xr -240 yb -168 string2 \"TRIPLE JUMP (%s) | %d\" "		// POWERUP 6 :: JUMP COUNTER
+		"xr -240 yb -188 string2 \"IMMUNITY (%s) | %d\" ",	// POWERUP 7 :: IMMUNITY
+		timer > 0 ? "IN-GAME" : "OUT-GAME",
+		timer,
+		plp->plp_flags & PLP_DOUBLEPOWER ? "YES" : "NO", plp->plpcd_DOUBLEPOWER,
+		plp->plp_flags & PLP_JUMPBOOST ? "YES" : "NO", plp->plpcd_JUMPBOOST,
+		plp->plp_flags & PLP_WALLCLIMB ? "YES" : "NO", plp->plpcd_WALLCLIMB,
+		plp->plp_flags & PLP_SLOWTIME ? "YES" : "NO", plp->plpcd_SLOWTIME,
+		plp->plp_flags & PLP_GRAPPLEFAST ? "YES" : "NO", plp->plpcd_GRAPPLEFAST,
+		plp->plp_flags & PLP_JUMPCOUNTER ? "YES" : "NO", plp->plpcd_JUMPCOUNTER,
+		plp->plp_flags & PLP_IMMUNITY ? "YES" : "NO", plp->plpcd_IMMUNITY);
+
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
+	gi.unicast(ent, true);
+}
+
+/*
+===============
+PLPUI
+===============
+*/
+void PLPTimesComputer(edict_t* ent)
+{
+	char	string[1024];
+	int timer;
+	plp_t* plp;
+	if (!ent || !ent->client) { return; }
+	else {
+		// GET PLAYER DATA
+		plp = &plp_clients[ent - g_edicts - 1];
+		if (!plp) { return; }
+	}
+
+	// send the layout
+	Com_sprintf(string, sizeof(string),
+		"xv 4 yv 5 ctring2 \"SPEEDRUNS\" "		// TITLE
+		"xv 4 yv 20 cstring2 \"[1] TIME: %d\" "		// P1
+		"xv 4 yv 40 cstring2 \"[2] TIME: %d\" "		// P2
+		"xv 4 yv 60 cstring2 \"[3] TIME: %d\" "		// P3
+		"xv 4 yv 80 cstring2 \"[4] TIME: %d\" "		// P4
+		"xv 4 yv 100 cstring2 \"[5] TIME: %d\" "		// P5
+		"xv 4 yv 120 cstring2 \"[6] TIME: %d\" "		// P6
+		"xv 4 yv 140 cstring2 \"[7] TIME: %d\" "		// P7
+		"xv 4 yv 160 cstring2 \"[8] TIME: %d\" "		// P8
+		"xv 4 yv 180 cstring2 \"[9] TIME: %d\" "		// P9
+		"xv 4 yv 200 cstring2 \"[10] TIME: %d\" ",		// P10
+		plp->plp_run_times[0],
+		plp->plp_run_times[1],
+		plp->plp_run_times[2],
+		plp->plp_run_times[3],
+		plp->plp_run_times[4],
+		plp->plp_run_times[5],
+		plp->plp_run_times[6],
+		plp->plp_run_times[7],
+		plp->plp_run_times[8],
+		plp->plp_run_times[9]
+	);
+
+	gi.WriteByte(svc_layout);
+	gi.WriteString(string);
+	gi.unicast(ent, true);
+}
 
 //=======================================================================
 
@@ -506,7 +602,7 @@ void G_SetStats(edict_t* ent)
 	}
 	else
 	{
-		if (ent->client->showscores || ent->client->showhelp)
+		if (ent->client->showscores || ent->client->showhelp || ent->client->showplp || ent->client->showplptimes) // PLP :: edit
 			ent->client->ps.stats[STAT_LAYOUTS] |= 1;
 		if (ent->client->showinventory && ent->client->pers.health > 0)
 			ent->client->ps.stats[STAT_LAYOUTS] |= 2;

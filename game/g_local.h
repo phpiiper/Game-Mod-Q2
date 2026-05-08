@@ -781,6 +781,8 @@ void G_SetSpectatorStats (edict_t *ent);
 void G_CheckChaseStats (edict_t *ent);
 void ValidateSelectedItem (edict_t *ent);
 void DeathmatchScoreboardMessage (edict_t *client, edict_t *killer);
+void PLPComputer(edict_t* client);
+void PLPTimesComputer(edict_t* client);
 
 //
 // g_pweapon.c
@@ -892,6 +894,8 @@ struct gclient_s
 	qboolean	showinventory;		// set layout stat
 	qboolean	showhelp;
 	qboolean	showhelpicon;
+	qboolean	showplp;
+	qboolean	showplptimes;
 
 	int			ammo_index;
 
@@ -1130,6 +1134,7 @@ typedef struct {
 	// :: Powerup
 	int			plp_flags;
 	// :: Countdowns
+	int			plpcd_DOUBLEPOWER;
 	int			plpcd_JUMPBOOST;
 	int			plpcd_SPEEDBOOST;
 	int			plpcd_SLOWTIME;

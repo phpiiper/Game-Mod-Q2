@@ -1083,5 +1083,18 @@ void ClientEndServerFrame (edict_t *ent)
 		DeathmatchScoreboardMessage (ent, ent->enemy);
 		gi.unicast (ent, false);
 	}
+
+	// PLP UI
+	if (ent->client->showplp)
+	{
+		plp_t* plp = &plp_clients[ent - g_edicts - 1];
+		if (!plp) { return; }
+		if (plp->plpTimer == -1) { return; }
+		PLPComputer(ent);
+	}
+	if (ent->client->showplptimes)
+	{
+		PLPTimesComputer(ent);
+	}
 }
 

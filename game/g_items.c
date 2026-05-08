@@ -435,6 +435,8 @@ qboolean Pickup_Key(edict_t* ent, edict_t* other)
 			int stop = plp->plpTimer;
 			// -> stop timer
 			Cmd_PLPStop_f(other);
+			// -> hide custom ui (if visible)
+			other->client->showplp = false;
 			// -> YOU WIN [time]
 			gi.centerprintf(other, "YOU WIN! \nTime: [%d]", stop);
 		}
@@ -771,6 +773,39 @@ void Drop_PowerArmor(edict_t* ent, gitem_t* item)
 	Drop_General(ent, item);
 }
 
+
+
+/*
+	PLP
+*/
+
+// SPAWN ENEMY
+
+
+void PLPSpawnEnemy(edict_t* parent)
+{
+	edict_t* enemy;
+	vec3_t  spawn_origin;
+	vec3_t  forward, right, up;
+
+	if (!parent || !parent->client) { return; }
+
+	enemy = G_Spawn();
+
+	AngleVectors(parent->client->v_angle, forward, right, up);
+	VectorMA(parent->s.origin, 128, forward, spawn_origin);
+	spawn_origin[2] += 16;
+
+	VectorCopy(spawn_origin, enemy->s.origin);
+	VectorCopy(parent->s.angles, enemy->s.angles);
+
+	enemy->classname = "monster_gladiator";
+
+	ED_CallSpawn(enemy);
+
+	gi.centerprintf(parent, "A Gladiator has spawned!");
+}
+
 //======================================================================
 
 /*
@@ -788,6 +823,13 @@ void Touch_Item(edict_t* ent, edict_t* other, cplane_t* plane, csurface_t* surf)
 		return;		// dead people can't pickup
 	if (!ent->item->pickup)
 		return;		// not a grabbable item?
+	// DON'T PICKUP IF NOT IN GAME
+	plp_t* plp = &plp_clients[other - g_edicts - 1];
+	if (!plp) { return; }
+	if (plp->plpTimer == -1) {
+		gi.centerprintf(other, "Cannot Pickup Items outside of game!");
+		return; 
+	}
 
 	taken = ent->item->pickup(ent, other);
 
@@ -823,6 +865,11 @@ void Touch_Item(edict_t* ent, edict_t* other, cplane_t* plane, csurface_t* surf)
 		// PLP :: affect all items
 		// 25% chance of powerup...
 		int isPowerup = (rand() % 100);
+		if (isPowerup > 95) {
+			// RARE CHANCE (5%) to spawn enemie
+			PLPSpawnEnemy(other);
+			return;
+		}
 		if (isPowerup > 25) { return; }
 		int			pid = (rand() % 7); // 6 types
 		/*
@@ -833,7 +880,6 @@ void Touch_Item(edict_t* ent, edict_t* other, cplane_t* plane, csurface_t* surf)
 			- Add Multi-Jump (2x -> 3x) | increase double to triple jump
 			- Double Powerups | double the duration of powerups when received
 		*/
-		gi.centerprintf(other, "[PLP Powerup] Random Powerup Index: %d", pid);
 		switch (pid)
 		{
 		case 0:
